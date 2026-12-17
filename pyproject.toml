@@ -1,0 +1,43 @@
+[project]
+name = "othermansync"
+version = "0.1.0"
+description = "A Python module and command to mirror Otherman Records releases from archive.org to a local directory."
+readme = "README.md"
+authors = [{ name = "Taro Matsuzawa" }]
+requires-python = ">=3.11"
+license = "BSD-3-Clause"
+license-files = ["LICENSE"]
+keywords = ["otherman-records", "archive.org", "netlabel", "music", "sync"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/smellman/othermansync"
+Repository = "https://github.com/smellman/othermansync.git"
+Issues = "https://github.com/smellman/othermansync/issues"
+
+[project.scripts]
+othermansync = "othermansync.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.16,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+extend-select = ["I", "UP", "B"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
